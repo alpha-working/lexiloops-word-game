@@ -2,7 +2,7 @@
 function newRound(seed){
   const rand=seededRand(seed||7);
   const loopLetter="E";
-  return {seed:seed||7,rand,score:0,turn:1,maxTurns:10,target:140,loopLetter,rack:drawRack(rand,loopLetter),tray:[],chain:[],best:"",bestScore:0,hints:2,over:false,won:false,feedback:"Build a word containing the loop letter.",feedbackKind:""};
+  return {seed:seed||7,rand,score:0,turn:1,maxTurns:10,target:100,loopLetter,rack:drawRack(rand,loopLetter),tray:[],chain:[],best:"",bestScore:0,hints:2,over:false,won:false,feedback:"Build a word containing the loop letter.",feedbackKind:""};
 }
 function trayWord(st){return st.tray.map(i=>st.rack[i]).join("");}
 function validate(st){

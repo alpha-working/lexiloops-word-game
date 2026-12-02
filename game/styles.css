@@ -32,3 +32,18 @@ button.primary{background:#ffb340;color:#1a1200;border-color:#ffb340}
 .endBox{background:#2a2060;border:2px solid #7CFC9A;border-radius:12px;padding:10px;margin-top:12px}
 .hidden{display:none}.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle}.loopSw{background:#7CFC9A}.midSw{background:#ff5da2}
+
+.tile{transition:transform .12s,box-shadow .12s}
+.rack .tile:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.tray .tile{animation:pop .18s ease-out}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.loopBadge{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,179,64,.55)}50%{box-shadow:0 0 0 9px rgba(255,179,64,0)}}
+#bar{transition:width .45s ease}
+button{transition:transform .1s,filter .1s}button:hover{filter:brightness(1.18);transform:translateY(-1px)}
+.pill{animation:pop .25s ease-out}
+.endBox{animation:pop .3s ease-out}
+.feedback{transition:color .2s}
+
+.chain{gap:4px}.pill{padding:3px 9px;font-size:13px}
+.endBox{margin-top:8px;padding:8px}.endBox p{font-size:12px;margin:4px 0}

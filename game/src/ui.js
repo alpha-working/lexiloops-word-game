@@ -11,8 +11,9 @@ function render(st){
   if(!st.tray.length)tray.innerHTML="<span style='color:#9a8fff'>Click tiles below or type letters…</span>";
   st.tray.forEach((ri,pos)=>{tray.appendChild(tileEl(st.rack[ri],ri,(pos===midIdx?"mid ":"")+(st.rack[ri]===st.loopLetter?"loopTile":""),()=>{st.tray=st.tray.filter(x=>x!==ri);render(st);}));});
   document.getElementById("wordPreview").textContent=w||"—";
-  document.getElementById("scorePreview").textContent=w.length>=3?wordScore(w):0;
-  document.getElementById("midHint").textContent=w.length>=3?("· middle "+middleLetter(w)+" → next loop"):"";
+  const pv=document.getElementById("scorePreview");const mh=document.getElementById("midHint");
+  if(w.length>=3){const v=validate(st);if(v.ok){pv.textContent=wordScore(w);mh.textContent="· valid! middle "+middleLetter(w)+" → next loop";}else{pv.textContent="—";mh.textContent="· "+(w.includes(st.loopLetter)?"not in the word list yet":"needs loop letter "+st.loopLetter);}}
+  else{pv.textContent=0;mh.textContent="";}
   const rack=document.getElementById("rack");rack.innerHTML="";
   st.rack.forEach((L,i)=>{rack.appendChild(tileEl(L,i,(st.tray.includes(i)?"used ":"")+(L===st.loopLetter?"loopTile":""),()=>{if(!st.over&&!st.tray.includes(i)){st.tray.push(i);render(st);}}));});
   document.getElementById("bar").style.width=Math.min(100,st.score/st.target*100)+"%";
@@ -22,6 +23,6 @@ function render(st){
   document.getElementById("hintBtn").textContent="Hint ("+st.hints+")";
   const end=document.getElementById("endBox");
   if(st.over){end.classList.remove("hidden");document.getElementById("endTitle").textContent=st.won?"🏆 You win — loop master!":"Round over — so close!";
-    document.getElementById("endText").textContent="Final score "+st.score+"/140 · Best word "+(st.best||"—")+" · Chain: "+st.chain.map(c=>c.word).join(" → ");}
+    document.getElementById("endText").textContent="Final score "+st.score+"/100 · Best word "+(st.best||"—")+" · Chain: "+st.chain.map(c=>c.word).join(" → ");}
   else end.classList.add("hidden");
 }

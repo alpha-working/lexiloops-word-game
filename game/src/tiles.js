@@ -17,7 +17,7 @@ function drawRack(rand,loopLetter){
 function findHint(rack,loopLetter){
   const counts={};rack.forEach(c=>counts[c]=(counts[c]||0)+1);
   let best=null;
-  for(const w of DICT){const W=w.toUpperCase();if(!W.includes(loopLetter))continue;const need={};let ok=true;
+  for(const w of DICT){const W=w.toUpperCase();if(W.length<3||!W.includes(loopLetter))continue;const need={};let ok=true;
     for(const c of W){need[c]=(need[c]||0)+1;if(need[c]>(counts[c]||0)){ok=false;break;}}
     if(ok&&(!best||W.length>best.length))best=W;}
   return best;
