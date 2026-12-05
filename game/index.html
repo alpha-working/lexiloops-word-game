@@ -1,29 +1,70 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEXILOOPS — The Letter That Returns</title><link rel="stylesheet" href="styles.css"></head>
+<title>LEXILOOPS — Every Middle Letter Loops Back</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="top"><div class="logo">LEXI<span>LOOPS</span></div>
-<div class="twist">Every word you forge, its <b>middle letter</b> loops back as the required letter in your next word.</div>
-<div class="hud"><div>Score <b id="score">0</b>/100</div><div>Forge <b id="turn">1</b>/10</div><div id="streak">Loop ×1</div></div></header>
-<main class="layout">
-<aside class="panel how"><h2>How to play</h2>
-<p><b>1.</b> Build a word (3+ letters) from your tiles. It <b>must</b> contain the LOOP letter.</p>
-<p><b>2.</b> Forge it. The word's <b>middle letter</b> (pink tile) becomes your next LOOP letter — you choose your next challenge!</p>
-<p><b>3.</b> Reach <b>100</b> in 10 forges to win. Longer words score more.</p>
-<h2>Controls</h2><p>Click tiles or type · <b>Enter</b> forge · <b>Backspace</b> undo · <b>Shuffle / Hint</b> buttons</p>
-<div class="legend"><span class="sw loopSw"></span> LOOP letter &nbsp; <span class="sw midSw"></span> middle = next loop</div>
-</aside>
-<section class="panel board">
-<div class="loopRow"><div class="loopBadge">LOOP LETTER <span id="loopLetter">E</span></div><div id="feedback" class="feedback">Build a word containing the loop letter.</div></div>
-<div id="tray" class="tray"></div>
-<div class="preview">Word: <b id="wordPreview">—</b> &nbsp; Score if forged: <b id="scorePreview">0</b> <span id="midHint"></span></div>
-<div id="rack" class="rack"></div>
-<div class="actions"><button id="forgeBtn" class="primary">FORGE WORD ⏎</button><button id="clearBtn">Clear</button><button id="shuffleBtn">Shuffle</button><button id="hintBtn">Hint (2)</button></div>
-<div class="progress"><div id="bar"></div></div>
+<div class="bgRings" aria-hidden="true"></div>
+<header class="top">
+  <div class="logo">LEXI<span>LOOPS</span></div>
+  <div class="twist">Forge a word. Its <b>middle letter</b> loops back as the letter your next word must contain.</div>
+  <div class="hud"><div>Score <b id="score">0</b>/<span id="target">135</span></div><div>Forge <b id="turn">1</b>/10</div><div id="actHud">Act 1 · Warm-up</div></div>
+</header>
+
+<section id="titleScreen" class="titleScreen">
+  <div class="titleCard">
+    <div class="titleBadge">A 10-FORGE WORD LOOP</div>
+    <h1>LEXI<span>LOOPS</span></h1>
+    <p class="tagline">Every word you forge chooses your next challenge: its <b>middle letter</b> becomes the loop letter.</p>
+    <div class="example" aria-label="Example: REED loops E back">
+      <div class="exTiles"><span>R</span><span class="mid">E</span><span class="loop">E</span><span>D</span></div>
+      <div class="exArrow">middle E loops back →</div>
+      <div class="exCore">E</div>
+    </div>
+    <div class="ruleGrid">
+      <div><b>1 · FORGE</b><p>Build a 3+ letter word from 8 tiles. It must contain the loop letter.</p></div>
+      <div><b>2 · CHOOSE THE ROUTE</b><p>Safe loops score steady. Risky and wild loops pay bonus points.</p></div>
+      <div><b>3 · REACH 135</b><p>Ten forges, three acts. No repeats. Two hints, two shuffles.</p></div>
+    </div>
+    <button id="playBtn" class="playBtn">PLAY</button>
+    <p class="controls">Click tiles or type · <b>Enter</b> forge · <b>Backspace</b> undo · <b>Shuffle</b> new rack · <b>Hint</b> route clue</p>
+  </div>
 </section>
-<aside class="panel chainPanel"><h2>Your loop chain</h2><div id="chain" class="chain"></div>
-<h2>Best word</h2><div id="best" class="best">—</div>
-<div id="endBox" class="endBox hidden"><h2 id="endTitle">You win!</h2><p id="endText"></p><button id="againBtn" class="primary">Play again</button></div>
-</aside></main>
-<script src="src/dictionary.js"></script><script src="src/tiles.js"></script><script src="src/state.js"></script><script src="src/ui.js"></script><script src="src/shots.js"></script><script src="src/main.js"></script>
+
+<main id="gameScreen" class="layout hidden">
+  <section class="panel board">
+    <div class="boardTop">
+      <div class="loopCore"><span class="coreLabel">LOOP</span><span id="loopLetter">E</span></div>
+      <div class="boardHead">
+        <div id="actLine" class="actLine">Act 1 · Warm-up — reach 40</div>
+        <div id="feedback" class="feedback">Build a word containing the loop letter.</div>
+      </div>
+    </div>
+    <div id="tray" class="tray"></div>
+    <div class="preview"><span>Word <b id="wordPreview">—</b></span><span id="scorePreview">Forge preview: 0</span><span id="midHint"></span></div>
+    <div id="rack" class="rack"></div>
+    <div class="actions"><button id="forgeBtn" class="primary">FORGE WORD ⏎</button><button id="clearBtn">Clear</button><button id="shuffleBtn">Shuffle (2)</button><button id="hintBtn">Hint (2)</button></div>
+    <div class="progressWrap"><div class="progress"><div id="bar"></div><i style="left:29%"></i><i style="left:66%"></i></div><div class="milestones"><span>Act 1 · 40</span><span>Act 2 · 90</span><span>Win · 135</span></div></div>
+  </section>
+  <aside class="panel side">
+    <h2>Routes from this rack</h2>
+    <div id="routes" class="routes"></div>
+    <p class="routeNote">Routes show possible next loop letters, not the words. Pick the risk you can finish.</p>
+    <h2>Your loop chain</h2>
+    <div id="chain" class="chain"></div>
+    <h2>Best word</h2><div id="best" class="best">—</div>
+    <div class="stats"><div>Risky <b id="riskyCount">0</b></div><div>Echoes <b id="echoCount">0</b></div><div>Hints <b id="hintCount">2</b></div></div>
+  </aside>
+</main>
+
+<section id="endScreen" class="endScreen hidden">
+  <div class="endCard">
+    <div class="titleBadge" id="endBadge">ROUND COMPLETE</div>
+    <h2 id="endTitle">LOOP MASTER</h2>
+    <div class="finalScore"><span id="finalScore">0</span><small>/135</small></div>
+    <p id="endText"></p>
+    <div id="endChain" class="endChain"></div>
+    <div class="endStats"><div>Best word<b id="endBest">—</b></div><div>Risky routes<b id="endRisky">0</b></div><div>Echoes<b id="endEcho">0</b></div></div>
+    <button id="againBtn" class="playBtn">PLAY AGAIN</button>
+  </div>
+</section>
+<script src="src/dictionary.js"></script><script src="src/tiles.js"></script><script src="src/routes.js"></script><script src="src/state.js"></script><script src="src/ui.js"></script><script src="src/shots.js"></script><script src="src/main.js"></script>
 </body></html>
